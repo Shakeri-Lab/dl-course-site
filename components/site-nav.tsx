@@ -47,7 +47,7 @@ export function SiteNav() {
   const logoSrc = withBasePath("/images/logo_transparent.png")
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/30 dark:border-white/10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl shadow-[0_12px_30px_-18px_rgba(35,45,75,0.45)]">
+    <nav data-embed="hide" className="sticky top-0 z-50 border-b border-white/30 dark:border-white/10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl shadow-[0_12px_30px_-18px_rgba(35,45,75,0.45)]">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <div className="flex min-w-0 items-center space-x-10">
           <Link

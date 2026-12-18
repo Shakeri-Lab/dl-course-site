@@ -5,7 +5,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-gray-900 dark:bg-black text-white py-12 mt-16">
+    <footer data-embed="hide" className="bg-gray-900 dark:bg-black text-white py-12 mt-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
           <h3 className="text-2xl font-bold mb-2">Deep Learning</h3>

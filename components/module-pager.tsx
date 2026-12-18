@@ -13,7 +13,7 @@ export function ModulePager({ current, total = 12 }: ModulePagerProps) {
   const next = current < total ? current + 1 : null
 
   return (
-    <div className="mt-10 flex flex-col gap-4 border-t border-white/40 dark:border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+    <div data-embed="hide" className="mt-10 flex flex-col gap-4 border-t border-white/40 dark:border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex-1">
         {previous ? (
           <Button
