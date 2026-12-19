@@ -6,7 +6,7 @@ export const dynamic = "force-static"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-08-27")
-  const staticRoutes = ["", "/start-here", "/syllabus", "/resources", "/setup", "/faq"].map((route) => ({
+  const staticRoutes = ["", "/start-here", "/resources", "/setup", "/faq"].map((route) => ({
     url: `${siteConfig.url}${route}/`,
     lastModified,
     changeFrequency: "monthly" as const,

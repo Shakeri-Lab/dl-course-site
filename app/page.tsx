@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, BookOpen, ExternalLink, Youtube } from "lucide-react"
+import { ArrowRight, ExternalLink, Youtube } from "lucide-react"
 import { ModuleGrid } from "@/components/module-grid"
 import { CourseJsonLd } from "@/components/structured-data"
 import { siteConfig } from "@/lib/site-config"
@@ -68,13 +68,6 @@ export default function CoursePage() {
             <Youtube className="h-4 w-4" aria-hidden="true" />
             Watch on YouTube
           </a>
-          <Link
-            href="/syllabus"
-            className="group inline-flex items-center gap-2 rounded-full border border-slate-300/70 dark:border-slate-600/70 bg-white/60 dark:bg-white/10 px-5 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200 transition-all duration-300 hover:border-transparent hover:bg-gradient-to-r hover:from-[#FFBA69]/80 hover:to-[#2E77D1]/80 hover:text-[#123C5A]"
-          >
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
-            Syllabus
-          </Link>
         </div>
       </header>
 
