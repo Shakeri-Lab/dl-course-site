@@ -68,6 +68,36 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script>{`
+          (() => {
+            let framed
+            try { framed = window.self !== window.top } catch { framed = true }
+            if (framed || new URLSearchParams(location.search).getAll("embed").includes("1")) {
+              document.documentElement.classList.add("embedded")
+            }
+            if (!framed) return
+            // Canvas sizes the frame to the page when it receives lti.frameResize (no inner scroll box)
+            let last = 0
+            const send = () => {
+              const main = document.getElementById("main-content")
+              if (!main) return
+              const h = Math.ceil(main.getBoundingClientRect().bottom + window.scrollY) + 24
+              if (Math.abs(h - last) < 4) return
+              last = h
+              try { window.parent.postMessage(JSON.stringify({ subject: "lti.frameResize", height: h }), "*") } catch {}
+            }
+            const start = () => {
+              send()
+              const main = document.getElementById("main-content")
+              if (main && "ResizeObserver" in window) new ResizeObserver(send).observe(main)
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start)
+            else start()
+            window.addEventListener("load", send)
+          })()
+        `}</script>
+      </head>
       <body className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
         <SiteJsonLd />
         <a

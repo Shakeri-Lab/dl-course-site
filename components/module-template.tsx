@@ -24,7 +24,7 @@ import { modules, type ModuleData, type ColabLink, type Reading } from "@/lib/mo
 import { moduleExtras } from "@/lib/module-extras"
 
 const CARD_CLASSES =
-  "mb-8 border border-white/30 dark:border-white/10 bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl shadow-[0_32px_60px_-38px_rgba(0,40,98,0.45)] sm:mb-12"
+  "module-anchor mb-8 border border-white/30 dark:border-white/10 bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl shadow-[0_32px_60px_-38px_rgba(0,40,98,0.45)] sm:mb-12"
 
 const LINK_CLASSES =
   "break-words text-[#002862] dark:text-[#7EB5F0] underline decoration-[#FFBA69]/70 underline-offset-4 hover:text-[#001a44] dark:hover:text-[#a8d0ff]"
@@ -37,7 +37,7 @@ function getModuleLabel(module: ModuleData) {
 
 function ColabButtons({ links }: { links: ColabLink[] }) {
   return (
-    <>
+    <div id="notebooks" className="module-anchor space-y-4">
       {links.map((link) => (
         <div key={link.url} className="pt-2">
           <Button
@@ -52,7 +52,7 @@ function ColabButtons({ links }: { links: ColabLink[] }) {
           </Button>
         </div>
       ))}
-    </>
+    </div>
   )
 }
 
@@ -93,9 +93,9 @@ export function ModuleTemplate({ data }: { data: ModuleData }) {
   return (
     <div className="relative min-h-screen bg-transparent pb-20">
       <ModuleJsonLd data={data} />
-      <div className="mx-auto w-full max-w-5xl px-4 pb-12 pt-5 sm:px-6">
+      <div className="module-content mx-auto w-full max-w-5xl px-4 pb-12 pt-5 sm:px-6">
         <div className="mb-8 border-b border-white/40 pb-3 dark:border-white/10">
-          <Breadcrumb className="text-sm">
+          <Breadcrumb data-embed="hide" className="text-sm">
             <BreadcrumbList className="gap-2 text-slate-500 dark:text-slate-400">
               <BreadcrumbItem>
                 <BreadcrumbLink asChild className="font-medium text-slate-500 hover:text-[#002862] dark:text-slate-400 dark:hover:text-[#7EB5F0]">
@@ -151,7 +151,7 @@ export function ModuleTemplate({ data }: { data: ModuleData }) {
 
         {/* What you'll learn */}
         {extras && (
-          <Card className={CARD_CLASSES}>
+          <Card id="overview" className={CARD_CLASSES}>
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <CardTitle className="text-xl dark:text-white flex items-center gap-2">
@@ -182,8 +182,8 @@ export function ModuleTemplate({ data }: { data: ModuleData }) {
         )}
 
         {/* Lectures */}
-        {data.lectures.map((lecture, index) => (
-          <Card key={index} className={CARD_CLASSES}>
+        <div id="lectures" className="module-anchor">{data.lectures.map((lecture, index) => (
+          <Card key={index} id={`lecture-${index + 1}`} className={CARD_CLASSES}>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="break-words text-xl dark:text-white sm:text-2xl">{lecture.title}</CardTitle>
@@ -279,11 +279,11 @@ export function ModuleTemplate({ data }: { data: ModuleData }) {
               )}
             </CardContent>
           </Card>
-        ))}
+        ))}</div>
 
         {/* Shared resources card */}
         {hasSharedResources && (
-          <Card className={CARD_CLASSES}>
+          <Card id="resources" className={CARD_CLASSES}>
             <CardHeader>
               <CardTitle className="text-xl dark:text-white flex items-center">
                 {data.resourceTitle ?? "📚 Resources & Lecture Code"}
@@ -291,7 +291,7 @@ export function ModuleTemplate({ data }: { data: ModuleData }) {
             </CardHeader>
             <CardContent className="space-y-4">
               {extras?.bookChapters && extras.bookChapters.length > 0 && (
-                <div className="space-y-1 text-slate-600 dark:text-slate-300">
+                <div id="readings" className="module-anchor space-y-1 text-slate-600 dark:text-slate-300">
                   <p className="font-medium text-slate-800 dark:text-slate-100">
                     Required reading · course book
                   </p>
@@ -390,7 +390,7 @@ export function ModuleTemplate({ data }: { data: ModuleData }) {
 
         {/* Extra sections (e.g., Gemma fine-tuning) */}
         {data.extraSections?.map((section, index) => (
-          <Card key={index} className={CARD_CLASSES}>
+          <Card key={index} id={`extra-${index + 1}`} className={CARD_CLASSES}>
             <CardHeader>
               <CardTitle className="text-xl dark:text-white flex items-center">
                 {section.title}

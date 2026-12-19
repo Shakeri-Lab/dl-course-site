@@ -164,6 +164,34 @@
   }
 }
 
+html.embedded [data-embed="hide"] {
+  display: none !important;
+}
+
+html.embedded .module-content {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html.embedded .module-content > :last-child,
+html.embedded .module-content > :nth-last-child(2) {
+  margin-bottom: 0;
+}
+
+html.embedded body,
+html.embedded .min-h-screen {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.module-anchor {
+  scroll-margin-top: 6rem;
+}
+
+html.embedded .module-anchor {
+  scroll-margin-top: 1rem;
+}
+
 .module-card {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, background 0.5s ease;
 }
