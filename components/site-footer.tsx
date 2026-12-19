@@ -30,9 +30,6 @@ export function SiteFooter() {
           <Link href="/start-here" className="text-gray-300 hover:text-white transition-colors">
             Start Here
           </Link>
-          <Link href="/syllabus" className="text-gray-300 hover:text-white transition-colors">
-            Syllabus
-          </Link>
           <Link href="/resources" className="text-gray-300 hover:text-white transition-colors">
             Resources
           </Link>

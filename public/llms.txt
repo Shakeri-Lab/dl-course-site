@@ -27,6 +27,5 @@ License: original materials CC BY 4.0; lecture videos © Heman Shakeri
 ## Other pages
 
 - [Start Here](https://shakeri-lab.github.io/dl-course-site/start-here/): prerequisites, pacing, how to use the course
-- [Syllabus](https://shakeri-lab.github.io/dl-course-site/syllabus/): course structure and philosophy
 - [Resources](https://shakeri-lab.github.io/dl-course-site/resources/): curated external books, courses, tools
 - [Setup](https://shakeri-lab.github.io/dl-course-site/setup/): Python/PyTorch/Colab environment guide
