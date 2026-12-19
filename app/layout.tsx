@@ -79,11 +79,11 @@ export default function RootLayout({
             if (!framed) return
             // Canvas sizes the frame to the page when it receives lti.frameResize (no inner scroll box)
             let last = 0
-            const send = () => {
+            const send = (force) => {
               const main = document.getElementById("main-content")
               if (!main) return
               const h = Math.ceil(main.getBoundingClientRect().bottom + window.scrollY) + 24
-              if (Math.abs(h - last) < 4) return
+              if (force !== true && Math.abs(h - last) < 4) return
               last = h
               try { window.parent.postMessage(JSON.stringify({ subject: "lti.frameResize", height: h }), "*") } catch {}
             }
@@ -95,6 +95,8 @@ export default function RootLayout({
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start)
             else start()
             window.addEventListener("load", send)
+            // Canvas often attaches its message listener after this page has loaded: repeat the height for 20 s
+            for (const t of [500, 1000, 2000, 3500, 5000, 8000, 12000, 20000]) setTimeout(() => send(true), t)
           })()
         `}</script>
       </head>
