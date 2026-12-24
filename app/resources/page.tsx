@@ -18,7 +18,7 @@ const resources = [
   { id: 6, title: "Distill.pub", description: "Interactive machine learning research explanations", type: "article", category: "Research", difficulty: "Intermediate", rating: 4.8, url: "https://distill.pub/", tags: ["Interactive", "Research", "Visual"] },
   { id: 7, title: "Kaggle Learn", description: "Free micro-courses on machine learning and deep learning", type: "course", category: "Practice", difficulty: "Beginner", rating: 4.4, url: "https://www.kaggle.com/learn", tags: ["Practical", "Free", "Certificates"] },
   { id: 8, title: "Deep Learning Specialization", description: "Andrew Ng's comprehensive deep learning course series", type: "course", category: "Fundamentals", difficulty: "Intermediate", rating: 4.7, url: "https://www.coursera.org/specializations/deep-learning", tags: ["Comprehensive", "Andrew Ng", "Certificates"] },
-  { id: 9, title: "Homework 1 Colab Notebook", description: "Colab notebook for Homework 1 (Module 1)", type: "tutorial", category: "Practice", difficulty: "Beginner", rating: 5.0, url: "https://colab.research.google.com/drive/1JUuiHRj0CcYkMIBFVq6W9TKWm7AsvpiL?usp=sharing", tags: ["Homework", "Colab", "Module 1"] },
+  { id: 9, title: "Programming Assignments", description: "Instructions, starter files, and grading for the five DS 6050 assignments", type: "tutorial", category: "Practice", difficulty: "Intermediate", rating: 5.0, url: "https://github.com/Shakeri-Lab/deep-learning-student-materials", tags: ["Assignments", "GitHub", "PyTorch"] },
 ]
 
 const categories = ["All", "Fundamentals", "Implementation", "Visualization", "Research", "Practice"]
