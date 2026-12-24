@@ -9,9 +9,9 @@ const faqCategories = [
   {
     category: "Course Structure",
     questions: [
-      { question: "How is this course organized?", answer: "The course has 12 modules, each following the same structure: pre-class preparation, lectures, quiz, live session, practice, and assignment. All materials are on this website, while Canvas handles quizzes, assignments, and progress tracking." },
+      { question: "How is this course organized?", answer: "The course has 12 modules, each following the same structure: pre-class preparation, lectures, quiz, live session, practice, and assignment. The lectures, readings, and notebooks are on this website. The assignments are on GitHub, in Shakeri-Lab/deep-learning-student-materials. Canvas has the quizzes, due dates, and grades." },
       { question: "Can I access materials after the course ends?", answer: "Yes! All course materials on this GitHub Pages site remain accessible indefinitely. You can bookmark and return to any content for future reference." },
-      { question: "What's the difference between this site and Canvas?", answer: "This site contains all learning materials (videos, readings, code). Canvas handles course management (quizzes, assignments, grades, deadlines)." },
+      { question: "What's the difference between this site and Canvas?", answer: "This site has the learning materials (videos, readings, code). Canvas has the syllabus, quizzes, due dates, and grades. The assignment instructions are on GitHub." },
     ],
   },
   {
@@ -19,23 +19,23 @@ const faqCategories = [
     questions: [
       { question: "Do I need a powerful computer for this course?", answer: "Not necessarily! You can use Google Colab for free GPU access. For local development, any modern computer works, though a GPU helps with larger models." },
       { question: "Can I use TensorFlow instead of PyTorch?", answer: "The course will be taught using PyTorch." },
-      { question: "What if I can't install the required software?", answer: "Use Google Colab as a backup - it requires no installation. Check the setup guide for troubleshooting, or email the instructor." },
+      { question: "What if I can't install the required software?", answer: "Use Google Colab for the lecture notebooks - it requires no installation. The programming assignments run on Rivanna, so you don't need the software on your own computer. Check the setup guide for troubleshooting, or email the instructor." },
     ],
   },
   {
     category: "Assignments & Grading",
     questions: [
-      { question: "How are assignments submitted?", answer: "All assignments are submitted through Canvas. You'll typically submit Jupyter notebooks or Python files, along with a brief report." },
-      { question: "Can I work in groups?", answer: "Individual assignments must be completed alone, but you're encouraged to discuss concepts with classmates. The final project may have a group option." },
+      { question: "How are assignments submitted?", answer: "Enrolled students submit in Gradescope, which opens from each assignment in Canvas. The instructions, starter files, and list of files to submit are on GitHub, in Shakeri-Lab/deep-learning-student-materials." },
+      { question: "Can I work in groups?", answer: "Individual assignments must be completed alone, but you're encouraged to discuss concepts with classmates. The final project is done in teams of 3 or 4." },
       { question: "What if I miss a deadline?", answer: "Check the Canvas syllabus for late submission policies. Contact the instructor immediately if you have extenuating circumstances." },
     ],
   },
   {
     category: "Getting Help",
     questions: [
-      { question: "Where should I ask questions?", answer: "Use the Canvas discussion forums for course-related questions so everyone can benefit. Email the instructor for private matters or urgent issues." },
+      { question: "Where should I ask questions?", answer: "Email the instructor or the TA. Their addresses are on the Canvas home page." },
       { question: "Are there office hours?", answer: "Yes! Check Canvas for the current office hours schedule. Both in-person and virtual options are typically available." },
-      { question: "How quickly will I get help?", answer: "Discussion forum posts are usually answered within 24 hours. Email responses within 48 hours. Urgent issues are prioritized." },
+      { question: "How quickly will I get help?", answer: "Emails are usually answered within 48 hours. Urgent issues are prioritized." },
     ],
   },
 ]
@@ -51,7 +51,7 @@ export default function FAQPage() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Frequently Asked Questions</h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            Common questions about the Deep Learning Mastery course. Can&apos;t find what you&apos;re looking for? Use the Canvas discussion forums or contact us directly.
+            Common questions about the Deep Learning Mastery course. Can&apos;t find what you&apos;re looking for? Contact us directly.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function FAQPage() {
             <div>
               <h3 className="font-semibold text-blue-900 dark:text-blue-200">Canvas Students</h3>
               <p className="text-blue-800 dark:text-blue-300 text-sm mb-3">
-                For course-specific questions, use the Canvas discussion forums where classmates and instructors can help.
+                For course-specific questions, email the instructor or the TA.
               </p>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function FAQPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild variant="outline">
-              <a href="mailto:hs9hd@virginia.edu,jgh2xh@virginia.edu,tsl2b@virginia.edu">
+              <a href="mailto:hs9hd@virginia.edu,vrb9e@virginia.edu">
                 Email Teaching Team
                 <Mail className="h-4 w-4 ml-2" />
               </a>

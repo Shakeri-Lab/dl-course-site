@@ -8,7 +8,7 @@ import { CheckCircle, ExternalLink, Code, AlertCircle } from "lucide-react"
 const setupSteps = [
   {
     id: 1, title: "Python Environment Setup", description: "Install Python and essential packages", difficulty: "Beginner", estimatedTime: "15-20 minutes",
-    steps: ["Install Python 3.8+ from python.org or use Anaconda", "Create a virtual environment: `python -m venv dl-course`", "Activate the environment: `source dl-course/bin/activate` (Linux/Mac) or `dl-course\\Scripts\\activate` (Windows)", "Install required packages: `pip install -r requirements.txt`"],
+    steps: ["Install Python 3.8+ from python.org or use Anaconda", "Create a virtual environment: `python -m venv dl-course`", "Activate the environment: `source dl-course/bin/activate` (Linux/Mac) or `dl-course\\Scripts\\activate` (Windows)", "Install required packages: `pip install numpy pandas scikit-learn matplotlib seaborn scipy tqdm`"],
     resources: [{ title: "Python Installation Guide", url: "https://python.org/downloads/" }, { title: "Virtual Environments Tutorial", url: "https://docs.python.org/3/tutorial/venv.html" }],
   },
   {
@@ -28,7 +28,7 @@ const setupSteps = [
   },
   {
     id: 5, title: "Git and GitHub", description: "Version control for your projects", difficulty: "Intermediate", estimatedTime: "20 minutes",
-    steps: ["Install Git from git-scm.com", "Create a GitHub account at github.com", "Configure Git: `git config --global user.name 'Your Name'`", "Clone the course repository: `git clone https://github.com/course/materials.git`"],
+    steps: ["Install Git from git-scm.com", "Create a GitHub account at github.com", "Configure Git: `git config --global user.name 'Your Name'`", "Clone the course repository: `git clone https://github.com/Shakeri-Lab/deep-learning-student-materials.git`"],
     resources: [{ title: "Git Installation", url: "https://git-scm.com/downloads" }, { title: "GitHub Guides", url: "https://guides.github.com/" }],
   },
 ]
@@ -66,7 +66,11 @@ export default function SetupPage() {
             <div>
               <h3 className="font-semibold text-blue-900 dark:text-blue-200">Canvas Students</h3>
               <p className="text-blue-800 dark:text-blue-300 text-sm">
-                Complete this setup before Module 1. If you encounter issues, contact the instructor or attend office hours for help.
+                Complete this setup before Module 1. It covers the lecture notebooks. The programming assignments run on UVA&apos;s Rivanna cluster; follow the setup steps in the{" "}
+                <a href="https://github.com/Shakeri-Lab/deep-learning-student-materials#start-here" target="_blank" rel="noopener noreferrer" className="underline">
+                  assignments repository
+                </a>
+                . If you encounter issues, contact the instructor or the TA.
               </p>
             </div>
           </div>

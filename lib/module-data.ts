@@ -67,7 +67,7 @@ export const modules: Record<number, ModuleData> = {
       },
     ],
     resourceDescription:
-      "These Colab notebooks contain the lecture codes demonstrated in class and help you with the homework 1. Read the instructions at the top and run the cells in order.",
+      "These Colab notebooks contain the lecture codes demonstrated in class and help you with Assignment 1. Read the instructions at the top and run the cells in order.",
     colabLinks: [
       { label: "Open Colab Notebook 1", url: "https://colab.research.google.com/drive/1zQoyTDKP37dFEzM8G5aACAcWlnI8Jfre?usp=sharing" },
       { label: "Open Colab Notebook 2", url: "https://colab.research.google.com/drive/1dXLaMnIOQtcBqCZ9LnPiSEpVYmtviRxB?usp=sharing", variant: "outline" },
@@ -253,7 +253,7 @@ export const modules: Record<number, ModuleData> = {
       },
     ],
     homeworkDescription:
-      "Homework 4: Add cross-attention to your prior GRU-based seq2seq model so that the decoder can attend over all encoder hidden states at each decoding step (same translation task). Report and compare accuracy/bleu vs your previous best.",
+      "Assignment 4 adds attention to your GRU-based translator. The instructions and starter files are on GitHub, in Shakeri-Lab/deep-learning-student-materials.",
     pdfPreview: {
       title: "Seq2Seq Cross-Attention Diagram",
       src: withBasePath("/seq2seq_cross_attention.pdf"),
