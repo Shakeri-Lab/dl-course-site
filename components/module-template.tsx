@@ -22,12 +22,11 @@ import { MathText } from "@/components/math-text"
 import { ModuleJsonLd } from "@/components/structured-data"
 import { modules, type ModuleData, type ColabLink, type Reading } from "@/lib/module-data"
 import { moduleExtras } from "@/lib/module-extras"
+import { cardClasses, linkClasses } from "@/lib/styles"
 
-const CARD_CLASSES =
-  "module-anchor mb-8 border border-white/30 dark:border-white/10 bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl shadow-[0_32px_60px_-38px_rgba(0,40,98,0.45)] sm:mb-12"
+const CARD_CLASSES = `module-anchor mb-8 sm:mb-12 ${cardClasses}`
 
-const LINK_CLASSES =
-  "break-words text-[#002862] dark:text-[#7EB5F0] underline decoration-[#FFBA69]/70 underline-offset-4 hover:text-[#001a44] dark:hover:text-[#a8d0ff]"
+const LINK_CLASSES = linkClasses
 
 const moduleOptions = Object.values(modules).sort((left, right) => left.moduleNumber - right.moduleNumber)
 
@@ -85,7 +84,6 @@ export function ModuleTemplate({ data }: { data: ModuleData }) {
     (extras?.bookChapters && extras.bookChapters.length > 0) ||
     (data.researchLensReadings && data.researchLensReadings.length > 0) ||
     data.resourceDescription ||
-    data.homeworkDescription ||
     (data.colabLinks && data.colabLinks.length > 0) ||
     (data.readings && data.readings.length > 0) ||
     data.pdfPreview
@@ -339,10 +337,6 @@ export function ModuleTemplate({ data }: { data: ModuleData }) {
 
               {data.resourceDescription && (
                 <p className="text-slate-600 dark:text-slate-300">{data.resourceDescription}</p>
-              )}
-
-              {data.homeworkDescription && (
-                <p className="text-slate-600 dark:text-slate-300">{data.homeworkDescription}</p>
               )}
 
               {data.pdfPreview && (

@@ -1,212 +1,168 @@
-"use client"
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { AlertCircle, Cloud, ExternalLink, LifeBuoy, Terminal } from "lucide-react"
+import { InlineCode, PageShell, SectionCard } from "@/components/page-shell"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { CheckCircle, ExternalLink, Code, AlertCircle } from "lucide-react"
+import { pageMetadata } from "@/lib/metadata"
+import { siteConfig } from "@/lib/site-config"
+import { linkClasses } from "@/lib/styles"
 
-const setupSteps = [
+export const metadata = pageMetadata({
+  title: "Environment Setup",
+  description:
+    "Set up Google Colab or a local Python, PyTorch, and Jupyter environment for the DS 6050 deep learning course, with fixes for common problems.",
+  path: "/setup/",
+})
+
+type Step = { text: string; code?: string }
+
+// Backticks in `text` render as inline code; `code` renders as its own block.
+const localSteps: { title: string; time: string; steps: Step[]; links: { title: string; url: string }[] }[] = [
   {
-    id: 1, title: "Python Environment Setup", description: "Install Python and essential packages", difficulty: "Beginner", estimatedTime: "15-20 minutes",
-    steps: ["Install Python 3.8+ from python.org or use Anaconda", "Create a virtual environment: `python -m venv dl-course`", "Activate the environment: `source dl-course/bin/activate` (Linux/Mac) or `dl-course\\Scripts\\activate` (Windows)", "Install required packages: `pip install numpy pandas scikit-learn matplotlib seaborn scipy tqdm`"],
-    resources: [{ title: "Python Installation Guide", url: "https://python.org/downloads/" }, { title: "Virtual Environments Tutorial", url: "https://docs.python.org/3/tutorial/venv.html" }],
+    title: "Python",
+    time: "15 to 20 minutes",
+    steps: [
+      { text: "Install Python 3.11 or newer from python.org, or use Anaconda." },
+      { text: "Create a virtual environment.", code: "python -m venv dl-course" },
+      { text: "Activate it on Linux or macOS.", code: "source dl-course/bin/activate" },
+      { text: "Or activate it on Windows.", code: "dl-course\\Scripts\\activate" },
+      { text: "Install the basic packages.", code: "pip install numpy pandas scikit-learn matplotlib seaborn scipy tqdm" },
+    ],
+    links: [
+      { title: "Python downloads", url: "https://www.python.org/downloads/" },
+      { title: "Virtual environments tutorial", url: "https://docs.python.org/3/tutorial/venv.html" },
+    ],
   },
   {
-    id: 2, title: "Deep Learning Frameworks", description: "Install PyTorch and TensorFlow", difficulty: "Beginner", estimatedTime: "10-15 minutes",
-    steps: ["Install PyTorch: Visit pytorch.org and select your configuration", "Install TensorFlow: `pip install tensorflow`", "Verify installations by importing both libraries", "Test GPU support (if available): `torch.cuda.is_available()`"],
-    resources: [{ title: "PyTorch Installation", url: "https://pytorch.org/get-started/locally/" }, { title: "TensorFlow Installation", url: "https://tensorflow.org/install" }],
+    title: "PyTorch",
+    time: "10 to 15 minutes",
+    steps: [
+      { text: "Pick your system on pytorch.org and run the install command it gives you." },
+      { text: "Check the installation. This prints the version, then `True` if a CUDA GPU is ready.", code: 'python -c "import torch; print(torch.__version__, torch.cuda.is_available())"' },
+    ],
+    links: [{ title: "PyTorch installation", url: "https://pytorch.org/get-started/locally/" }],
   },
   {
-    id: 3, title: "Jupyter Notebook Setup", description: "Configure Jupyter for interactive development", difficulty: "Beginner", estimatedTime: "10 minutes",
-    steps: ["Install Jupyter: `pip install jupyter`", "Install JupyterLab (optional): `pip install jupyterlab`", "Start Jupyter: `jupyter notebook` or `jupyter lab`", "Install useful extensions: `pip install jupyter_contrib_nbextensions`"],
-    resources: [{ title: "Jupyter Documentation", url: "https://jupyter.org/documentation" }, { title: "JupyterLab Guide", url: "https://jupyterlab.readthedocs.io/" }],
+    title: "Jupyter",
+    time: "10 minutes",
+    steps: [
+      { text: "Install JupyterLab.", code: "pip install jupyterlab" },
+      { text: "Start it from the folder that holds your notebooks.", code: "jupyter lab" },
+    ],
+    links: [{ title: "JupyterLab guide", url: "https://jupyterlab.readthedocs.io/" }],
   },
   {
-    id: 4, title: "Google Colab Setup", description: "Alternative cloud-based environment", difficulty: "Beginner", estimatedTime: "5 minutes",
-    steps: ["Go to colab.research.google.com", "Sign in with your Google account", "Test GPU access: Runtime \u2192 Change runtime type \u2192 GPU", "Mount Google Drive for file storage (optional)"],
-    resources: [{ title: "Google Colab", url: "https://colab.research.google.com/" }, { title: "Colab FAQ", url: "https://research.google.com/colaboratory/faq.html" }],
-  },
-  {
-    id: 5, title: "Git and GitHub", description: "Version control for your projects", difficulty: "Intermediate", estimatedTime: "20 minutes",
-    steps: ["Install Git from git-scm.com", "Create a GitHub account at github.com", "Configure Git: `git config --global user.name 'Your Name'`", "Clone the course repository: `git clone https://github.com/Shakeri-Lab/deep-learning-student-materials.git`"],
-    resources: [{ title: "Git Installation", url: "https://git-scm.com/downloads" }, { title: "GitHub Guides", url: "https://guides.github.com/" }],
+    title: "Git and GitHub (optional)",
+    time: "20 minutes",
+    steps: [
+      { text: "Install Git from git-scm.com and create a GitHub account." },
+      { text: "Tell Git who you are.", code: 'git config --global user.name "Your Name"\ngit config --global user.email "you@example.com"' },
+    ],
+    links: [
+      { title: "Git downloads", url: "https://git-scm.com/downloads" },
+      { title: "GitHub quickstart", url: "https://docs.github.com/en/get-started" },
+    ],
   },
 ]
 
 const troubleshooting = [
-  { problem: "ImportError: No module named 'torch'", solution: "PyTorch not installed correctly. Try reinstalling with the correct command from pytorch.org", category: "Installation" },
-  { problem: "CUDA out of memory", solution: "Reduce batch size or use a smaller model. Consider using Google Colab for more GPU memory.", category: "GPU" },
-  { problem: "Jupyter kernel keeps dying", solution: "Usually a memory issue. Restart the kernel and reduce data size or model complexity.", category: "Jupyter" },
-  { problem: "Package conflicts", solution: "Create a fresh virtual environment and install packages one by one to identify conflicts.", category: "Dependencies" },
+  { problem: "`ModuleNotFoundError: No module named 'torch'`", solution: "PyTorch is missing from the active environment. Activate the environment, then run the install command from pytorch.org again." },
+  { problem: "`CUDA out of memory`", solution: "Reduce the batch size or use a smaller model. Google Colab may offer more GPU memory." },
+  { problem: "The Jupyter kernel keeps dying", solution: "This is usually a memory problem. Restart the kernel and load less data or a smaller model." },
+  { problem: "Packages conflict", solution: "Create a fresh virtual environment and install packages one at a time to find the conflict." },
 ]
-
-function getDifficultyColor(difficulty: string) {
-  switch (difficulty) {
-    case "Beginner": return "bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 border-green-200 dark:border-green-800"
-    case "Intermediate": return "bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800"
-    case "Advanced": return "bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800"
-    default: return "bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 border-gray-200 dark:border-gray-700"
-  }
-}
 
 export default function SetupPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-transparent">
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Development Environment Setup</h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300">
-            Get your machine ready for deep learning development. Follow these steps to set up your environment.
-          </p>
+    <PageShell
+      title="Environment setup"
+      intro="Get ready to run the lecture notebooks before Module 1. Use Google Colab in your browser, or install everything on your own machine."
+    >
+      <SectionCard
+        title="Google Colab"
+        icon={Cloud}
+        aside={<Badge variant="outline" className="font-normal text-slate-600 dark:text-slate-300">Recommended · 5 minutes</Badge>}
+      >
+        <p>Nothing to install, free GPU access, and every course notebook opens in it directly.</p>
+        <ol className="list-decimal space-y-1 pl-6">
+          <li>Open Colab and sign in with your Google account.</li>
+          <li>Turn on a GPU: Runtime → Change runtime type → GPU.</li>
+          <li>Save a copy of a course notebook to your Drive before you edit it.</li>
+        </ol>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild>
+            <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">
+              Open Google Colab
+              <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+            </a>
+          </Button>
+          <Button asChild variant="outline">
+            <a href="https://colab.research.google.com/signup" target="_blank" rel="noopener noreferrer">
+              Colab Pro and student offers
+              <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+            </a>
+          </Button>
         </div>
+      </SectionCard>
 
-        <div className="bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-8">
-          <div className="flex items-start space-x-3">
-            <AlertCircle className="h-5 w-5 text-blue-600 dark:text-blue-400 mt-0.5" />
-            <div>
-              <h3 className="font-semibold text-blue-900 dark:text-blue-200">Canvas Students</h3>
-              <p className="text-blue-800 dark:text-blue-300 text-sm">
-                Complete this setup before Module 1. It covers the lecture notebooks. The programming assignments run on UVA&apos;s Rivanna cluster; follow the setup steps in the{" "}
-                <a href="https://github.com/Shakeri-Lab/deep-learning-student-materials#start-here" target="_blank" rel="noopener noreferrer" className="underline">
-                  assignments repository
-                </a>
-                . If you encounter issues, contact the instructor or the TA.
+      <SectionCard id="local-setup" title="Local setup" icon={Terminal}>
+        <p>Gives you full control, works offline, and uses your own GPU if you have one.</p>
+        <div className="divide-y divide-slate-200/80 dark:divide-white/10">
+          {localSteps.map((section) => (
+            <section key={section.title} className="py-6 first:pt-2 last:pb-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{section.title}</h3>
+                <Badge variant="outline" className="font-normal text-slate-600 dark:text-slate-300">{section.time}</Badge>
+              </div>
+              <ol className="mt-3 list-decimal space-y-3 pl-6">
+                {section.steps.map((step) => (
+                  <li key={step.text}>
+                    <InlineCode text={step.text} />
+                    {step.code && (
+                      <pre tabIndex={0} aria-label="Command" className="mt-2 rounded-lg border border-slate-200/80 bg-white/80 px-4 py-2.5 text-sm text-slate-800 dark:border-white/10 dark:bg-black/40 dark:text-slate-100">
+                        <code>{step.code}</code>
+                      </pre>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3 text-sm">
+                Help:{" "}
+                {section.links.map((link, i) => (
+                  <span key={link.url}>
+                    {i > 0 && " · "}
+                    <a href={link.url} target="_blank" rel="noopener noreferrer" className={linkClasses}>
+                      {link.title}
+                    </a>
+                  </span>
+                ))}
               </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          <Card className="dark:border-white/10 dark:bg-gray-900/70">
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2 dark:text-white">
-                <Code className="h-5 w-5 text-green-600 dark:text-green-400" />
-                <span>Local Development</span>
-              </CardTitle>
-              <CardDescription className="dark:text-gray-400">Install everything on your own machine for full control and offline access</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2 mb-4">
-                {["Full control over environment", "Works offline", "Use your own GPU"].map((item) => (
-                  <div key={item} className="flex items-center space-x-2 text-sm dark:text-gray-300">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-              <Button asChild className="h-auto min-h-10 w-full whitespace-normal py-2 text-center leading-snug"><a href="#local-setup">Follow Local Setup Guide</a></Button>
-            </CardContent>
-          </Card>
-
-          <Card className="dark:border-white/10 dark:bg-gray-900/70">
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2 dark:text-white">
-                <ExternalLink className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                <span>Google Colab</span>
-              </CardTitle>
-              <CardDescription className="dark:text-gray-400">Use Google&apos;s free cloud environment with GPU access</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2 mb-4">
-                {["No installation required", "Free GPU access", "Works on any device"].map((item) => (
-                  <div key={item} className="flex items-center space-x-2 text-sm dark:text-gray-300">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="space-y-2">
-                <Button asChild variant="outline" className="h-auto min-h-10 w-full whitespace-normal py-2 text-center leading-snug">
-                  <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Open Google Colab<ExternalLink className="h-4 w-4 ml-2" /></a>
-                </Button>
-                <Button asChild className="h-auto min-h-10 w-full whitespace-normal py-2 text-center leading-snug">
-                  <a href="https://services.sheerid.com/verify/67a3f0217c740a497f6b4af3/?externalUserId=e4ae4d51-a65a-41f5-838e-969523ee9d96" target="_blank" rel="noopener noreferrer">Apply for Colab Pro (student verification)<ExternalLink className="h-4 w-4 ml-2" /></a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div id="local-setup" className="space-y-8">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Local Setup Guide</h2>
-          {setupSteps.map((step) => (
-            <Card key={step.id} className="dark:border-white/10 dark:bg-gray-900/70">
-              <CardHeader>
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex min-w-0 items-center space-x-3">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-600 dark:bg-blue-900/50 dark:text-blue-400">{step.id}</div>
-                    <div className="min-w-0">
-                      <CardTitle className="text-xl dark:text-white">{step.title}</CardTitle>
-                      <CardDescription className="mt-1 dark:text-gray-400">{step.description}</CardDescription>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge className={getDifficultyColor(step.difficulty)}>{step.difficulty}</Badge>
-                    <Badge variant="outline">{step.estimatedTime}</Badge>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Steps:</h4>
-                    <ol className="space-y-2">
-                      {step.steps.map((stepItem, index) => (
-                        <li key={index} className="flex items-start space-x-2">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">{index + 1}</span>
-                          <span className="min-w-0 break-words text-sm text-gray-700 dark:text-gray-300">{stepItem}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                  {step.resources.length > 0 && (
-                    <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Resources:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {step.resources.map((resource, index) => (
-                          <Button key={index} asChild size="sm" variant="outline">
-                            <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title}<ExternalLink className="h-3 w-3 ml-1" /></a>
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+            </section>
           ))}
         </div>
+      </SectionCard>
 
-        <div className="mt-12">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Common Issues & Solutions</h2>
-          <div className="grid gap-4">
-            {troubleshooting.map((item, index) => (
-              <Card key={index} className="dark:border-white/10 dark:bg-gray-900/70">
-                <CardContent className="pt-6">
-                  <div className="flex items-start space-x-3">
-                    <AlertCircle className="h-5 w-5 text-orange-500 dark:text-orange-400 mt-0.5" />
-                    <div className="flex-1">
-                      <div className="mb-2 flex flex-wrap items-center gap-2">
-                        <h4 className="font-semibold text-gray-900 dark:text-white">{item.problem}</h4>
-                        <Badge variant="secondary" className="text-xs">{item.category}</Badge>
-                      </div>
-                      <p className="text-gray-700 dark:text-gray-300 text-sm">{item.solution}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
+      <SectionCard title="Common issues" icon={AlertCircle}>
+        <dl className="divide-y divide-slate-200/80 dark:divide-white/10">
+          {troubleshooting.map((item) => (
+            <div key={item.problem} className="py-4 first:pt-0 last:pb-0">
+              <dt className="font-semibold text-slate-800 dark:text-slate-100">
+                <InlineCode text={item.problem} />
+              </dt>
+              <dd className="mt-1">{item.solution}</dd>
+            </div>
+          ))}
+        </dl>
+      </SectionCard>
 
-        <div className="mt-12 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 rounded-lg p-6">
-          <h3 className="font-semibold text-green-900 dark:text-green-200 mb-2">Need Help?</h3>
-          <p className="text-green-800 dark:text-green-300 mb-4">If you&apos;re stuck with setup, don&apos;t worry! Here are ways to get help:</p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild variant="outline"><a href="mailto:hs9hd@virginia.edu">Email Instructor</a></Button>
-          </div>
-        </div>
-      </div>
-    </div>
+      <SectionCard title="Still stuck?" icon={LifeBuoy}>
+        <p>
+          Email{" "}
+          <a href={`mailto:${siteConfig.instructor.email}`} className={linkClasses}>
+            {siteConfig.instructor.email}
+          </a>{" "}
+          with the full error message and the command that caused it.
+        </p>
+      </SectionCard>
+    </PageShell>
   )
 }

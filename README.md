@@ -3,7 +3,7 @@
 The public website for **DS 6050 Deep Learning** (School of Data Science, University of
 Virginia), taught by [Heman Shakeri](https://shakeri-lab.github.io/). Twelve modules take
 you from linear models and backpropagation to transformers, parameter-efficient
-fine-tuning, and generative AI through video lectures, the open course book
+fine-tuning, and generative AI through video lectures, the course book
 [*Deep Learning: Making It Learnable*](https://shakeri-lab.github.io/dl-book/),
 selected research papers, and Colab notebooks.
 
@@ -28,8 +28,11 @@ All course content is data, not markup. To update content you almost never touch
 |------|----------|
 | `lib/module-data.ts` | Per-module lectures (YouTube IDs, slide PDFs), Colab links, readings, descriptions |
 | `lib/module-extras.ts` | Per-module learning objectives, time estimates, prerequisites, current course-book route, homepage topics |
-| `lib/site-config.ts` | Site-wide facts: URLs, instructor, playlist, analytics code, "content current as of" |
+| `lib/site-config.ts` | Site-wide facts: URLs, instructor, playlist, course-book pitch and print status, analytics code, "content current as of" |
 | `public/` | Slide PDFs (Modules 11–12), logo, social-share card, `llms.txt` |
+
+The Course Book page (`app/book/page.tsx`) and the home-page book feature promote the
+book. Link only to its web edition; the book has no public PDF.
 
 Pages (`app/…/page.tsx`) render that data through `components/module-template.tsx` and
 friends. SEO infrastructure (sitemap, robots, JSON-LD, Open Graph) is generated from the
@@ -66,6 +69,8 @@ links (course book, arXiv, YouTube) and opens an issue if any rot.
 
 ## Design principles
 
+- **One visual style**: every page uses `components/page-shell.tsx` and the shared
+  classes in `lib/styles.ts`.
 - **One learning path per module** — watch → read → code, all on the module
   page. The course book is the canonical reading route. Keep every mapping aligned
   with the book's published module route and verify new chapter URLs after publication.
@@ -77,4 +82,4 @@ links (course book, arXiv, YouTube) and opens an issue if any rot.
 ## License
 
 Original course materials are licensed [CC BY 4.0](LICENSE). Lecture videos
-© Heman Shakeri. Linked research papers remain under their own licenses.
+and the course book © Heman Shakeri. Linked research papers remain under their own licenses.

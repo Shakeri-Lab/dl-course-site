@@ -78,6 +78,25 @@ export function CourseJsonLd() {
   return <JsonLd data={data} />
 }
 
+// schema.org/Book markup for the course-book page.
+export function BookJsonLd() {
+  const { courseBook } = siteConfig
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: courseBook.name,
+    alternativeHeadline: courseBook.subtitle,
+    description: courseBook.pitch,
+    url: courseBook.url,
+    image: `${siteConfig.url}/images/book-cover.webp`,
+    author: instructor,
+    inLanguage: "en",
+    bookFormat: "https://schema.org/EBook",
+    about: ["Deep learning", "Neural networks", "PyTorch"],
+  }
+  return <JsonLd data={data} />
+}
+
 // VideoObject per lecture + BreadcrumbList for a module page.
 export function ModuleJsonLd({ data }: { data: ModuleData }) {
   const pageUrl = `${siteConfig.url}/module/${data.moduleNumber}/`
