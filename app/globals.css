@@ -205,17 +205,6 @@ html.embedded .module-anchor {
   box-shadow: 0 28px 60px -32px rgba(0, 0, 0, 0.6);
 }
 
-.module-card.reveal-card {
-  opacity: 0;
-  transform: translateY(20px) scale(0.98);
-}
-
-.module-card.reveal-card.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
-}
-
 .module-badge {
   box-shadow: 0 18px 45px -20px rgba(0, 40, 98, 0.5);
 }
@@ -229,10 +218,5 @@ html.embedded .module-anchor {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .module-card.reveal-card {
-    opacity: 1;
-    transform: none;
   }
 }

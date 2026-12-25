@@ -37,6 +37,7 @@ function NavLink({ href, children, onClick }: { href: string; children: React.Re
 
 const navLinks = [
   { href: "/start-here", label: "Start Here" },
+  { href: "/book", label: "Course Book" },
   { href: "/resources", label: "Resources" },
   { href: "/faq", label: "FAQ" },
 ]

@@ -9,10 +9,12 @@ export function pageMetadata({
   title,
   description,
   path,
+  image = { url: "/images/og-card.png", alt: siteConfig.title },
 }: {
   title: string
   description: string
   path: string
+  image?: { url: string; alt: string }
 }): Metadata {
   return {
     title,
@@ -24,13 +26,13 @@ export function pageMetadata({
       url: path,
       siteName: siteConfig.title,
       type: "article",
-      images: [{ url: "/images/og-card.png", width: 1200, height: 630, alt: siteConfig.title }],
+      images: [{ ...image, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/og-card.png"],
+      images: [image.url],
     },
   }
 }

@@ -1,13 +1,13 @@
 # DS 6050: Deep Learning — University of Virginia, School of Data Science
 
-> A free, open graduate deep learning course by Heman Shakeri (Shakeri Lab, UVA):
-> course-book chapters, video lectures, and hands-on PyTorch Colab notebooks,
+> A free graduate deep learning course by Heman Shakeri (Shakeri Lab, UVA):
+> video lectures, course-book chapters, and hands-on PyTorch Colab notebooks,
 > from linear models to transformers and generative AI.
 
 Site: https://shakeri-lab.github.io/dl-course-site/
 YouTube playlist: https://www.youtube.com/playlist?list=PLwZv_wzaKu3vzW88m6ASKemCTb70ukycH
-Course book: https://shakeri-lab.github.io/dl-book/ (canonical reading route for all 12 modules)
-License: original materials CC BY 4.0; lecture videos © Heman Shakeri
+Course book: https://shakeri-lab.github.io/dl-book/ (read online; canonical reading route for all 12 modules)
+License: original course materials CC BY 4.0; course book and lecture videos © Heman Shakeri
 
 ## Modules
 
@@ -27,5 +27,6 @@ License: original materials CC BY 4.0; lecture videos © Heman Shakeri
 ## Other pages
 
 - [Start Here](https://shakeri-lab.github.io/dl-course-site/start-here/): prerequisites, pacing, how to use the course
+- [Course Book](https://shakeri-lab.github.io/dl-course-site/book/): about "Deep Learning: Making It Learnable"
 - [Resources](https://shakeri-lab.github.io/dl-course-site/resources/): curated external books, courses, tools
 - [Setup](https://shakeri-lab.github.io/dl-course-site/setup/): Python/PyTorch/Colab environment guide

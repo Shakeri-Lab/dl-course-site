@@ -41,7 +41,6 @@ export type ModuleData = {
   lectures: Lecture[]
   resourceTitle?: string
   resourceDescription?: string
-  homeworkDescription?: string
   colabLinks?: ColabLink[]
   readings?: Reading[]
   researchLensReadings?: Reading[]
@@ -54,7 +53,7 @@ export const modules: Record<number, ModuleData> = {
     moduleNumber: 1,
     metadata: {
       title: "Module 1 – Introduction to Deep Learning",
-      description: "Lecture video and assignments for Module 1 of the Deep Learning course by DYNAMO Lab.",
+      description: "Lecture videos, course-book reading, and notebooks for Module 1 of the Deep Learning course by DYNAMO Lab.",
     },
     lectures: [
       {
@@ -67,7 +66,7 @@ export const modules: Record<number, ModuleData> = {
       },
     ],
     resourceDescription:
-      "These Colab notebooks contain the lecture codes demonstrated in class and help you with Assignment 1. Read the instructions at the top and run the cells in order.",
+      "These Colab notebooks contain the lecture code demonstrated in class. Read the instructions at the top and run the cells in order.",
     colabLinks: [
       { label: "Open Colab Notebook 1", url: "https://colab.research.google.com/drive/1zQoyTDKP37dFEzM8G5aACAcWlnI8Jfre?usp=sharing" },
       { label: "Open Colab Notebook 2", url: "https://colab.research.google.com/drive/1dXLaMnIOQtcBqCZ9LnPiSEpVYmtviRxB?usp=sharing", variant: "outline" },
@@ -78,7 +77,7 @@ export const modules: Record<number, ModuleData> = {
     moduleNumber: 2,
     metadata: {
       title: "Module 2 – Backpropagation",
-      description: "Lecture video and assignments for Module 2 of the Deep Learning course by DYNAMO Lab.",
+      description: "Lecture videos, course-book reading, and notebooks for Module 2 of the Deep Learning course by DYNAMO Lab.",
     },
     lectures: [
       {
@@ -101,7 +100,7 @@ export const modules: Record<number, ModuleData> = {
     moduleNumber: 3,
     metadata: {
       title: "Module 3 – Optimization Foundations & Ablation Methodology",
-      description: "Lecture video and assignments for Module 3 of the Deep Learning course by DYNAMO Lab.",
+      description: "Lecture videos, course-book reading, and notebooks for Module 3 of the Deep Learning course by DYNAMO Lab.",
     },
     lectures: [
       {
@@ -130,7 +129,7 @@ export const modules: Record<number, ModuleData> = {
     moduleNumber: 4,
     metadata: {
       title: "Module 4 – Convolutional Neural Networks (CNNs)",
-      description: "Lecture video and assignments for Module 4 of the Deep Learning course by DYNAMO Lab.",
+      description: "Lecture videos, course-book reading, and notebooks for Module 4 of the Deep Learning course by DYNAMO Lab.",
     },
     lectures: [
       {
@@ -252,8 +251,6 @@ export const modules: Record<number, ModuleData> = {
         url: "https://vita-group.github.io/TTC-Net/",
       },
     ],
-    homeworkDescription:
-      "Assignment 4 adds attention to your GRU-based translator. The instructions and starter files are on GitHub, in Shakeri-Lab/deep-learning-student-materials.",
     pdfPreview: {
       title: "Seq2Seq Cross-Attention Diagram",
       src: withBasePath("/seq2seq_cross_attention.pdf"),

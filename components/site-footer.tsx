@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer data-embed="hide" className="bg-gray-900 dark:bg-black text-white py-12 mt-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
-          <h3 className="text-2xl font-bold mb-2">Deep Learning</h3>
+          <p className="mb-2 text-2xl font-bold [font-family:var(--font-heading)]">Deep Learning</p>
           <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-400">
             <span>Developed by</span>
             <a
@@ -29,6 +29,9 @@ export function SiteFooter() {
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
           <Link href="/start-here" className="text-gray-300 hover:text-white transition-colors">
             Start Here
+          </Link>
+          <Link href="/book" className="text-gray-300 hover:text-white transition-colors">
+            Course Book
           </Link>
           <Link href="/resources" className="text-gray-300 hover:text-white transition-colors">
             Resources
@@ -76,7 +79,7 @@ export function SiteFooter() {
             >
               CC BY 4.0
             </a>
-            ; lecture videos &copy; Heman Shakeri; linked readings remain under their own licenses.
+            ; the course book and lecture videos &copy; Heman Shakeri; linked readings remain under their own licenses.
           </p>
         </div>
       </div>

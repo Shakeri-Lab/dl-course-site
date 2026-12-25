@@ -1,11 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
-import { cn } from "@/lib/utils"
 import { useTheme } from "next-themes"
 import { modules } from "@/lib/module-data"
 import { moduleExtras, type ModuleCategory } from "@/lib/module-extras"
@@ -213,22 +212,10 @@ const courseModules = Object.values(modules)
 type CourseModule = (typeof courseModules)[number]
 
 function ModuleCard({ module }: { module: CourseModule }) {
-  const cardRef = useRef<HTMLDivElement | null>(null)
-  const [isVisible, setIsVisible] = useState(false)
   const [mounted, setMounted] = useState(false)
   const { resolvedTheme } = useTheme()
 
-  useEffect(() => {
-    setMounted(true)
-    const element = cardRef.current
-    if (!element) return
-    const observer = new IntersectionObserver(
-      (entries) => { entries.forEach((e) => { if (e.isIntersecting) { setIsVisible(true); observer.unobserve(e.target) } }) },
-      { rootMargin: "0px 0px 20% 0px", threshold: 0.05 }
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
+  useEffect(() => setMounted(true), [])
 
   const isDark = mounted && resolvedTheme === "dark"
   const themes = isDark ? darkThemes : lightThemes
@@ -236,11 +223,7 @@ function ModuleCard({ module }: { module: CourseModule }) {
 
   return (
     <Card
-      ref={cardRef}
-      className={cn(
-        "module-card reveal-card group relative h-full min-h-[180px] md:min-h-[200px] overflow-hidden border border-white/30 dark:border-white/10 bg-white/60 dark:bg-gray-900/60 backdrop-blur-2xl",
-        isVisible && "is-visible"
-      )}
+      className="module-card group relative h-full min-h-[180px] md:min-h-[200px] overflow-hidden border border-white/30 dark:border-white/10 bg-white/60 dark:bg-gray-900/60 backdrop-blur-2xl"
       style={{ boxShadow: theme.cardShadow }}
     >
       <span className="pointer-events-none absolute -right-20 top-1/3 h-48 w-48 rounded-full opacity-40 blur-3xl transition-opacity duration-500 group-hover:opacity-60" style={{ background: theme.halo }} />
@@ -254,7 +237,7 @@ function ModuleCard({ module }: { module: CourseModule }) {
             </div>
             <div className="flex-1 space-y-2">
               <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-xl font-semibold text-slate-900 dark:text-white">{module.title}</h3>
+                <h2 className="text-xl font-semibold text-slate-900 dark:text-white">{module.title}</h2>
                 <span className="rounded-full bg-white/60 dark:bg-white/10 px-2.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.26em]" style={{ color: theme.accentText, border: theme.labelBorder }}>
                   {module.category !== "default" ? categoryLabels[module.category] : ""}
                 </span>
