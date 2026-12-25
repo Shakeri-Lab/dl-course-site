@@ -46,7 +46,6 @@ const categories: { title: string; icon: typeof BookOpen; questions: { question:
           </>
         ),
       },
-      { question: "Is there a PDF or a printed copy?", answer: "The book is available as web pages only; there is no PDF. A print edition is in preparation with Springer." },
     ],
   },
   {

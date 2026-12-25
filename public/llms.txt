@@ -6,7 +6,7 @@
 
 Site: https://shakeri-lab.github.io/dl-course-site/
 YouTube playlist: https://www.youtube.com/playlist?list=PLwZv_wzaKu3vzW88m6ASKemCTb70ukycH
-Course book: https://shakeri-lab.github.io/dl-book/ (read online; canonical reading route for all 12 modules; print edition in preparation with Springer)
+Course book: https://shakeri-lab.github.io/dl-book/ (read online; canonical reading route for all 12 modules)
 License: original course materials CC BY 4.0; course book and lecture videos © Heman Shakeri
 
 ## Modules

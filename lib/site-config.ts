@@ -27,9 +27,8 @@ export const siteConfig = {
     subtitle: "What to Learn, What to Build In, and What to Reuse",
     pitch:
       "A first-principles textbook built around one question: what if we made this learnable? Follow it from linear regression to the pretrained era, with every result produced by code you can run.",
-    // Web pages only. The book has no public PDF: never link or upload one here.
+    // Link only to this address, and name no other format anywhere on the site.
     url: "https://shakeri-lab.github.io/dl-book/",
-    printStatus: "Print edition in preparation with Springer",
   },
   // Set to your GoatCounter code (e.g. "dl6050") to enable privacy-friendly analytics.
   // Sign up free at https://www.goatcounter.com — no cookies, no consent banner needed.

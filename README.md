@@ -28,11 +28,11 @@ All course content is data, not markup. To update content you almost never touch
 |------|----------|
 | `lib/module-data.ts` | Per-module lectures (YouTube IDs, slide PDFs), Colab links, readings, descriptions |
 | `lib/module-extras.ts` | Per-module learning objectives, time estimates, prerequisites, current course-book route, homepage topics |
-| `lib/site-config.ts` | Site-wide facts: URLs, instructor, playlist, course-book pitch and print status, analytics code, "content current as of" |
+| `lib/site-config.ts` | Site-wide facts: URLs, instructor, playlist, course-book pitch, analytics code, "content current as of" |
 | `public/` | Slide PDFs (Modules 11–12), logo, social-share card, `llms.txt` |
 
 The Course Book page (`app/book/page.tsx`) and the home-page book feature promote the
-book. Link only to its web edition; the book has no public PDF.
+book. Link only to <https://shakeri-lab.github.io/dl-book/> and name no other format.
 
 Pages (`app/…/page.tsx`) render that data through `components/module-template.tsx` and
 friends. SEO infrastructure (sitemap, robots, JSON-LD, Open Graph) is generated from the

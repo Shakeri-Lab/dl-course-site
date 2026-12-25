@@ -68,7 +68,6 @@ export default function BookPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{book.printStatus}.</p>
           </div>
         </header>
 
